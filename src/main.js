@@ -486,6 +486,15 @@ document.querySelectorAll("[data-article-reference]").forEach((link) => {
   });
 });
 
+// The hero's chevron scrolls down to Writing without touching the URL hash,
+// which the article overlays use for routing.
+document.querySelector(".home-scroll-cue")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  document
+    .getElementById("writing")
+    ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+});
+
 document.querySelectorAll("[data-window-target]").forEach((control) => {
   control.addEventListener("click", (event) => {
     const targetHash = control.getAttribute("data-window-target");
