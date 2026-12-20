@@ -2353,6 +2353,49 @@ a:focus-visible {
   padding-bottom: 3.3rem;
 }
 
+/* A footnoted card keeps its footnote in the download button's row: the
+   last row of the copy, pushed to the bottom, clear of the button. */
+.writing-file-link-paper .writing-file-copy-footnoted {
+  grid-template-rows: auto auto 1fr auto;
+  padding-bottom: 1rem;
+}
+
+/* The title's flex layout would split the footnote mark off as its own item. */
+.writing-file-link-paper .writing-file-copy-footnoted .writing-file-name {
+  display: block;
+}
+
+.writing-paper-footnote {
+  align-self: end;
+  margin-top: 0.35rem;
+  padding-right: 3.9rem;
+  color: #3e3a34;
+  font-family: var(--font-prose);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  /* When it wraps, split evenly instead of orphaning the last word. */
+  text-wrap: balance;
+}
+
+/* The short rule that sets footnotes off from the text on a printed page. */
+.writing-paper-footnote::before {
+  display: block;
+  width: 4rem;
+  margin-bottom: 0.4rem;
+  border-top: 1px solid currentColor;
+  content: "";
+}
+
+.writing-file-copy-footnoted .writing-file-name sup,
+.writing-paper-footnote sup {
+  font-size: 0.62em;
+  line-height: 0;
+}
+
+.writing-paper-footnote sup {
+  margin-right: 0.18em;
+}
+
 .writing-paper-item {
   position: relative;
 }
@@ -2690,6 +2733,16 @@ a:focus-visible {
 
   .has-writing-toggle .writing-file-kicker,
   .has-writing-toggle .writing-file-description {
+    padding-right: 2.5rem;
+  }
+
+  /* Folded, the footnote is the last line and clears the chevron; opened,
+     the pill and chevron get their own row below it. */
+  .has-writing-toggle .writing-paper-footnote {
+    padding-right: 0;
+  }
+
+  .has-writing-toggle:not(.is-expanded) .writing-paper-footnote {
     padding-right: 2.5rem;
   }
 
