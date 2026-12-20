@@ -43,9 +43,13 @@ const initializeBackgroundAccentDots = () => {
     }
   }
 
+  // The paper tone from styles.css, so the dots follow it.
+  const paperRgb =
+    getComputedStyle(document.documentElement).getPropertyValue("--paper-rgb").trim() ||
+    "223, 217, 206";
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${tileSize}" height="${tileSize}">` +
-    `<g fill="rgb(232, 224, 210)" fill-opacity="1">${circles.join("")}</g></svg>`;
+    `<g fill="rgb(${paperRgb})" fill-opacity="1">${circles.join("")}</g></svg>`;
   const rootStyle = document.documentElement.style;
   rootStyle.setProperty(
     "--background-dot-accent",
