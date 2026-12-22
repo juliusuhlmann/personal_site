@@ -8,24 +8,16 @@
   --paper-rgb: 223, 217, 206;
   --paper-hover: #e9e4db;
   --paper-card-hover: #e6e1d8;
-  --paper-shade: #cfc8ba;
   --paper-flap: #c8c1b4;
   --paper-flap-deep: #bab2a3;
   --accent-muted: #918c84;
-  --font-mono:
-    "Cascadia Mono", "Cascadia Mono Variable", "Cascadia Code",
-    "SFMono-Regular", Menlo, Monaco,
-    Consolas, "Lucida Console", monospace;
   --font-prose: "Spectral", Georgia, "Times New Roman", serif;
   --background-dot:
     radial-gradient(circle, rgba(var(--paper-rgb), 0.11) 1px, transparent 1px);
-  /* Replaced at runtime with a randomly scattered tile of parchment dots. */
-  --background-dot-accent: none;
-  --background-dot-accent-size: auto;
 
   color: #e6e3dc;
   background: #000000;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -45,6 +37,7 @@ body {
 
 html {
   background-color: #000000;
+  color-scheme: dark;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -53,9 +46,10 @@ body {
   position: relative;
   min-height: 100vh;
   background-color: #000000;
-  background-image: var(--background-dot-accent), var(--background-dot);
-  background-size: var(--background-dot-accent-size), 20px 20px;
-  overflow-x: hidden;
+  background-image: var(--background-dot);
+  background-size: 20px 20px;
+  /* Not hidden: that would let the body grow a scrollbar of its own. */
+  overflow-x: clip;
 }
 
 html.article-open,
@@ -164,26 +158,6 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.intro::before {
-  position: absolute;
-  top: -17rem;
-  bottom: -17rem;
-  left: -22rem;
-  z-index: -1;
-  width: calc(min(46rem, 100%) + 44rem);
-  /* Soft parchment haze (the Read Writing button's color) centered on the
-     name. Fades out well inside the box. */
-  background: radial-gradient(
-    ellipse 48% 47% at 50% 47%,
-    rgba(var(--paper-rgb), 0.075),
-    rgba(var(--paper-rgb), 0.033) 50%,
-    rgba(var(--paper-rgb), 0.011) 78%,
-    transparent
-  );
-  content: "";
-  pointer-events: none;
-}
-
 #site-background {
   position: absolute;
   inset: 0;
@@ -191,33 +165,19 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   background-color: #000000;
-  background-image: var(--background-dot-accent), var(--background-dot);
-  background-size: var(--background-dot-accent-size), 20px 20px;
-  pointer-events: none;
-}
-
-.background-dot-trail {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    circle,
-    rgba(var(--paper-rgb), 0.85) 1px,
-    transparent 1px
-  );
+  background-image: var(--background-dot);
   background-size: 20px 20px;
-  mask-repeat: no-repeat;
-  -webkit-mask-repeat: no-repeat;
+  overflow: hidden;
   pointer-events: none;
 }
 
-@media (hover: none) {
-  .background-dot-trail {
-    background-image: radial-gradient(
-      circle,
-      rgba(var(--paper-rgb), 1) 1px,
-      transparent 1px
-    );
-  }
+/* Drawn by dot-surface.js. Opaque, so its dots stand in for the grid's. */
+.dot-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #000000;
 }
 
 /* Title page: light serif name on two lines (the thesis card's Spectral),
@@ -244,10 +204,10 @@ a:focus-visible {
 .intro-tagline {
   max-width: 32rem;
   margin: 0.9rem 0 1.4rem;
-  color: #c4beb4;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.65;
+  color: #d8d2c7;
+  font-family: var(--font-prose);
+  font-size: 1.2rem;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -289,8 +249,8 @@ a:focus-visible {
   color: #1f1c18;
   /* Serif from the paper card. */
   font-family: var(--font-prose);
-  font-size: 0.93em;
-  font-weight: 600;
+  font-size: 1.03em;
+  font-weight: 500;
   background: var(--paper);
   border-color: var(--paper);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -325,9 +285,10 @@ a:focus-visible {
   border: 0;
   border-radius: 0;
   background: none;
-  color: #b5b0a8;
-  font-size: 0.9em;
-  font-weight: 500;
+  color: #d8d2c7;
+  font-size: 1.05em;
+  font-weight: 400;
+  font-family: var(--font-prose);
 }
 
 .nav-links .nav-download + .nav-contact {
@@ -341,12 +302,10 @@ a:focus-visible {
 }
 
 /* The LinkedIn glyph fills its whole viewBox (the others are padded), so it
-   is sized to the label's cap height (0.8em in Cascadia Mono) and nudged up
-   a hair so it sits on the baseline, level with the capitals (checked by
-   eye under magnification). */
+   is sized to the label's cap height (about 0.7em in Spectral). */
 .nav-contact img[src$="in_svg.svg"] {
-  width: 0.8em;
-  height: 0.8em;
+  width: 0.74em;
+  height: 0.74em;
   margin: 0 0.1rem;
   transform: translateY(-0.02em);
 }
@@ -447,11 +406,6 @@ a:focus-visible {
     transform: translateY(-1.8vh);
   }
 
-  .intro::before {
-    left: -12rem;
-    width: calc(100% + 24rem);
-  }
-
   /* CV and the three contacts share one row, so the button is just
      "CV" and the download arrow, and the row's text and gaps shrink with
      the screen so it still fits on narrow phones. */
@@ -492,7 +446,7 @@ a:focus-visible {
 
   .intro-tagline {
     margin: 0.6rem 0 1.1rem;
-    font-size: 0.9rem;
+    font-size: 1.12rem;
   }
 
   .page {
@@ -516,7 +470,7 @@ a:focus-visible {
   }
 
   .article-backlink {
-    font-size: 0.82rem;
+    font-size: 0.94rem;
   }
 
   .article-header {
@@ -531,7 +485,7 @@ a:focus-visible {
 
   .article-meta {
     gap: 0.4rem 0.9rem;
-    font-size: 0.8rem;
+    font-size: 0.92rem;
   }
 
   .article-lead {
@@ -627,20 +581,20 @@ a:focus-visible {
   overflow-x: hidden;
   overflow-y: auto;
   background-color: #000000;
-  /* The dots stay in the margins: a black band covers them behind the text,
-     where they would read as stray punctuation. */
+  /* The dots scroll with the text. A dark band dims them behind it, so they
+     never read as stray punctuation. */
   background-image:
     linear-gradient(
       90deg,
       transparent calc(50% - 31rem),
-      #000000 calc(50% - 25rem),
-      #000000 calc(50% + 25rem),
+      rgba(0, 0, 0, 0.25) calc(50% - 25rem),
+      rgba(0, 0, 0, 0.25) calc(50% + 25rem),
       transparent calc(50% + 31rem)
     ),
-    var(--background-dot-accent),
+    var(--essay-surface, none),
     var(--background-dot);
-  background-size: auto, var(--background-dot-accent-size), 20px 20px;
-  background-attachment: fixed;
+  background-size: auto, 100vw 1200px, 20px 20px;
+  background-attachment: local;
   color: #e6e3dc;
   scrollbar-color: #4b4742 #080808;
   scrollbar-width: thin;
@@ -684,7 +638,7 @@ a:focus-visible {
   );
   margin: 0 auto;
   padding: 1.8rem 0 4.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   position: relative;
   z-index: 1;
   pointer-events: auto;
@@ -712,7 +666,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.55rem;
   color: #918c84;
-  font-size: 0.88rem;
+  font-size: 1.01rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -758,7 +712,7 @@ a:focus-visible {
   gap: 0.8rem 1.35rem;
   margin-top: 0.7rem;
   color: #918c84;
-  font-size: 0.84rem;
+  font-size: 0.97rem;
 }
 
 .article-meta-item {
@@ -789,11 +743,11 @@ a:focus-visible {
 .article-lead {
   max-width: 45rem;
   margin: 0.75rem 0 0;
-  color: #918c84;
+  color: #c4beb4;
   font-family: var(--font-prose);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1.12rem;
-  line-height: 1.78;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
@@ -819,7 +773,7 @@ a:focus-visible {
 .article-prose h2 {
   margin-top: 2.4rem;
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 1.28rem;
   font-weight: 700;
   line-height: 1.32;
@@ -870,6 +824,7 @@ a:focus-visible {
   font-size: 0.96rem;
   font-weight: 300;
   line-height: 1.72;
+  overflow-wrap: anywhere;
 }
 
 .article-afterword::before {
@@ -877,9 +832,9 @@ a:focus-visible {
   margin-bottom: 1.2rem;
   color: #918c84;
   content: "End notes";
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-prose);
+  font-size: 0.83rem;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -891,7 +846,7 @@ a:focus-visible {
 .article-afterword h2 {
   margin: 0 0 0.8rem;
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.35;
@@ -932,8 +887,8 @@ a:focus-visible {
   border-radius: 6px;
   background: rgba(240, 235, 228, 0.045);
   color: #f0ebe4;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-prose);
+  font-size: 0.92rem;
   line-height: 1.55;
 }
 
@@ -989,9 +944,9 @@ a:focus-visible {
   align-items: center;
   gap: 0.42rem;
   color: #6f6a63;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--font-prose);
+  font-size: 0.90rem;
+  font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -1084,9 +1039,9 @@ a:focus-visible {
 
 .article-chat-role {
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-prose);
+  font-size: 0.83rem;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -1098,8 +1053,8 @@ a:focus-visible {
   border-radius: 6px;
   background: rgba(240, 235, 228, 0.07);
   color: #f0ebe4;
-  font-family: var(--font-mono);
-  font-size: 0.96rem;
+  font-family: var(--font-prose);
+  font-size: 1.08rem;
   line-height: 1.58;
 }
 
@@ -1117,14 +1072,14 @@ a:focus-visible {
   border: 1px solid rgba(var(--accent-rgb), 0.22);
   border-radius: 6px;
   background: rgba(12, 10, 15, 0.42);
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
 }
 
 .article-prose .finetuning-example-caption {
   margin-top: 0.65rem;
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-prose);
+  font-size: 0.90rem;
   line-height: 1.55;
 }
 
@@ -1138,7 +1093,7 @@ a:focus-visible {
 
 .article-prose .finetuning-subheading {
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.4;
@@ -1149,12 +1104,13 @@ a:focus-visible {
 }
 
 .finetuning-results-table {
+  font-variant-numeric: tabular-nums;
   width: 100%;
   min-width: 34rem;
   border-collapse: collapse;
   color: #f0ebe4;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-prose);
+  font-size: 0.92rem;
   line-height: 1.45;
 }
 
@@ -1167,7 +1123,7 @@ a:focus-visible {
 
 .finetuning-results-table th {
   color: #918c84;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1178,7 +1134,7 @@ a:focus-visible {
 
 .finetuning-results-table td:first-child {
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .finetuning-context-panel {
@@ -1194,8 +1150,8 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   color: #6f6b65;
-  font-size: 0.62rem;
-  font-weight: 700;
+  font-size: 0.71rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1233,9 +1189,9 @@ a:focus-visible {
 .finetuning-response h3 {
   margin: 0;
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-family: var(--font-prose);
+  font-size: 0.80rem;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -1243,7 +1199,7 @@ a:focus-visible {
 .finetuning-message p,
 .finetuning-response p {
   margin: 0;
-  font-family: var(--font-mono), "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", monospace;
+  font-family: var(--font-prose), "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
   white-space: pre-line;
 }
 
@@ -1255,7 +1211,7 @@ a:focus-visible {
   background: #202c33;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
   color: #f0ebe4;
-  font-size: 0.82rem;
+  font-size: 0.94rem;
   line-height: 1.4;
 }
 
@@ -1333,7 +1289,7 @@ a:focus-visible {
   border-radius: 2px 6px 6px 6px;
   background: rgba(240, 235, 228, 0.07);
   color: #f0ebe4;
-  font-size: 0.78rem;
+  font-size: 0.90rem;
   line-height: 1.42;
 }
 
@@ -1346,8 +1302,8 @@ a:focus-visible {
   grid-row: 1;
   padding-top: 0.48rem;
   color: #918c84;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.80rem;
+  font-weight: 600;
   line-height: 1.25;
   text-align: right;
 }
@@ -1386,7 +1342,7 @@ a:focus-visible {
 .finetuning-model-badge {
   padding: 0.14rem 0.28rem;
   border-radius: 3px;
-  font-size: 0.48rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
 }
 
@@ -1477,8 +1433,8 @@ a:focus-visible {
   margin-left: 0.9rem;
   padding-top: 2.85rem;
   color: #f0ebe4;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-family: var(--font-prose);
+  font-size: 1.01rem;
   line-height: 1.45;
 }
 
@@ -1535,14 +1491,14 @@ a:focus-visible {
   width: min(100%, 38rem);
   height: auto;
   overflow: visible;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
 }
 
 .article-vector-space figcaption {
   margin-top: 0.65rem;
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-prose);
+  font-size: 0.90rem;
 }
 
 .article-architecture-figure {
@@ -1563,8 +1519,8 @@ a:focus-visible {
 .article-architecture-figure figcaption {
   margin: 0.75rem 0 0;
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-prose);
+  font-size: 0.90rem;
   line-height: 1.55;
   text-align: left;
 }
@@ -1575,7 +1531,7 @@ a:focus-visible {
   width: 100%;
   margin: 1.55rem 0 0.35rem;
   color: #f0ebe4;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
 }
 
 .article-attention-row {
@@ -1592,8 +1548,8 @@ a:focus-visible {
 .article-attention-label,
 .article-attention-label-stack {
   color: #918c84;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.83rem;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1612,7 +1568,7 @@ a:focus-visible {
   border-radius: 6px;
   background: rgba(240, 235, 228, 0.055);
   color: #f0ebe4;
-  font-size: 0.82rem;
+  font-size: 0.94rem;
   line-height: 1.45;
 }
 
@@ -1686,7 +1642,7 @@ a:focus-visible {
 }
 
 .article-attention-slot .article-token {
-  font-size: 0.78rem;
+  font-size: 0.90rem;
   line-height: 1.28;
 }
 
@@ -1705,7 +1661,7 @@ a:focus-visible {
   background: rgba(240, 235, 228, 0.055);
   min-height: 1rem;
   color: #918c84;
-  font-size: 0.78rem;
+  font-size: 0.90rem;
   font-weight: 600;
   line-height: 1.28;
   white-space: nowrap;
@@ -1715,7 +1671,7 @@ a:focus-visible {
   border-color: rgba(240, 235, 228, 0.28);
   background: rgba(240, 235, 228, 0.095);
   color: #f0ebe4;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 0 0 1px rgba(240, 235, 228, 0.08);
 }
 
@@ -1725,7 +1681,7 @@ a:focus-visible {
   border-radius: 6px;
   background: rgba(240, 235, 228, 0.055);
   color: #d9d2c8;
-  font-size: 0.78rem;
+  font-size: 0.90rem;
   font-weight: 600;
   line-height: 1.28;
   white-space: nowrap;
@@ -1743,7 +1699,7 @@ a:focus-visible {
 .article-attention-slot-prompt .article-attention-kind,
 .article-attention-slot-prompt .article-attention-softmax,
 .article-attention-slot-prompt .article-attention-value {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .article-attention-value {
@@ -1753,7 +1709,7 @@ a:focus-visible {
   border-radius: 6px;
   background: rgba(240, 235, 228, 0.055);
   color: #d9d2c8;
-  font-size: 0.78rem;
+  font-size: 0.90rem;
   line-height: 1.28;
   text-align: left;
 }
@@ -1762,7 +1718,7 @@ a:focus-visible {
   border-color: rgba(240, 235, 228, 0.28);
   background: rgba(240, 235, 228, 0.095);
   color: #f0ebe4;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 0 0 1px rgba(240, 235, 228, 0.08);
 }
 
@@ -1787,7 +1743,7 @@ a:focus-visible {
 }
 
 .article-vector-label .article-token {
-  font-size: 14.4px;
+  font-size: 16.6px;
   line-height: 1.35;
   padding: 2px 8px;
 }
@@ -1874,13 +1830,12 @@ a:focus-visible {
   align-items: center;
   gap: 0.85rem;
   margin: 2.8rem 0 1rem;
-  color: #b5b0a8;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  color: #ffffff;
+  font-family: var(--font-prose);
+  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: -0.015em;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .writing-category-title::after {
@@ -1920,134 +1875,145 @@ a:focus-visible {
     color 160ms ease;
 }
 
-.writing-file-link::after {
-  position: absolute;
-  right: 1.75rem;
-  bottom: 1rem;
-  color: rgba(var(--accent-rgb), 0.88);
-  content: "$ open finetuning.md _";
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.2;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(0.18rem);
-  transition:
-    opacity 160ms ease,
-    transform 160ms ease;
+/* Card drawings: each shows something found in the piece. Paper tone on the
+   dark cards; the paper cards swap the colors to ink on paper. */
+.writing-file-icon {
+  --mark: var(--paper);
+  --ground: #0d0d0d;
+  --quiet: #a39d93;
+  --faint: #6b655c;
+  --rule: rgba(242, 240, 235, 0.1);
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center stretch;
+  container-type: inline-size;
+  width: 100%;
+  min-height: 10rem;
+  color: var(--mark);
+  font-family: var(--font-prose);
+  font-variant-numeric: lining-nums;
 }
 
-.writing-file-link[data-article-open="but-how-does-the-llm-predict-the-next-token"]::after {
-  content: "$ open inference.md _";
-}
-
-.writing-file-link-everything::after {
-  content: "$ open lacto-vegetarianism.md _";
-}
-
-.writing-file-link-comp-ml::after {
-  content: "$ open competitive-ml.md _";
-}
-
-.writing-file-icon .writing-regression {
-  width: min(72%, 8.5rem);
+.writing-file-icon > svg {
+  display: block;
+  width: 100%;
   height: auto;
-  overflow: visible;
+  margin-top: 0.55rem;
+  fill: currentColor;
 }
 
-.writing-regression-axes,
-.writing-regression-curve {
+.fig-caption {
+  padding: 0.5rem 1rem 0.7rem;
+  text-wrap: balance;
+  color: var(--quiet);
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.writing-file-icon text { font-size: 17px; }
+.writing-file-icon .fig-big { font-size: 52px; font-weight: 300; letter-spacing: -0.04em; }
+.writing-file-icon .fig-huge { font-size: 112px; font-weight: 300; letter-spacing: -0.045em; }
+.writing-file-icon .fig-hollow { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.writing-file-icon .fig-mid { text-anchor: middle; }
+.writing-file-icon .fig-end { text-anchor: end; }
+.writing-file-icon .fig-side { fill: var(--quiet); }
+.writing-file-icon .fig-inside { fill: var(--ground); font-size: 25px; }
+
+.writing-file-icon path {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.fig-line { stroke-width: 2; }
+.fig-dot { stroke-width: 12; }
+.fig-axis { stroke-width: 1.5; }
+.writing-file-icon .fig-pale { stroke: var(--faint); }
+.fig-on { stroke-width: 7.4; }
+.fig-off { stroke-width: 2; opacity: 0.45; }
+.fig-fit { stroke-width: 1; opacity: 0.45; }
+.fig-mean { stroke-width: 6; }
 
-.writing-regression-axes {
-  stroke-width: 1.6;
-  opacity: 0.55;
+/* Beside each other, drawing and text are parted by a line that fades out
+   before the card's edges, so the card stays one surface. The curves run off
+   the card's left edge and fade out before that line. */
+@media (min-width: 641px) {
+  .writing-file-icon {
+    background: linear-gradient(transparent 10%, var(--rule) 38%, var(--rule) 62%, transparent 90%)
+      right / 1px 100% no-repeat;
+  }
+
+  .writing-file-link-comp-ml .writing-file-icon > svg {
+    mask: linear-gradient(to right, #000 62%, transparent 98%);
+  }
 }
 
-.writing-regression-curve {
-  stroke-width: 2.5;
-}
-
-.writing-file-icon {
-  grid-column: 1;
-  grid-row: 1;
+.fig-chat,
+.fig-tokens {
   display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 10rem;
-  color: rgba(242, 240, 235, 0.82);
-  background: rgba(242, 240, 235, 0.025);
-  border-right: 1px solid rgba(242, 240, 235, 0.08);
-  transition:
-    color 160ms ease,
-    background-color 160ms ease;
 }
 
-.writing-file-icon svg {
-  display: block;
-  width: 7rem;
-  height: 7rem;
-  fill: currentColor;
-  transition: transform 180ms ease;
+/* Sized to the panel like the SVGs, so they shrink with it on tablets. */
+.fig-chat {
+  gap: 0.58em;
+  padding: 1.15em 1.15em 0.25em;
+  font-size: min(0.92rem, 4.35cqw);
+  line-height: 1.3;
 }
+.fig-chat > span {
+  justify-self: start;
+  padding: 0.4em 0.85em 0.45em;
+  border-radius: 1.1em 1.1em 1.1em 0.2em;
+  background: #2b2925;
+  color: #f1ede6;
+}
+.fig-chat > .fig-chat-me {
+  justify-self: end;
+  border-radius: 1.1em 1.1em 0.2em 1.1em;
+  background: var(--mark);
+  color: var(--ground);
+}
+.fig-chat > .fig-chat-model {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--mark);
+  color: var(--mark);
+}
+.fig-chat small { display: block; color: var(--quiet); font-size: 0.93em; }
 
-.writing-file-icon .writing-unlocked-padlock {
-  width: min(57%, 6.45rem);
-  height: auto;
+/* The next token comes off a reel. */
+.fig-tokens {
+  grid-template: 100% / minmax(0, 1fr) 9em;
+  align-items: center;
+  gap: 1em;
+  height: 11.8em;
+  padding: 0 1.2em;
+  overflow: hidden;
+  font: 400 min(1rem, 4.5cqw) / 1 var(--font-prose);
 }
-
-.writing-file-icon .writing-chat-bubble {
-  width: min(88%, 13.125rem);
-  height: auto;
-  fill: #f2f0eb;
-  opacity: 0.82;
+.fig-prompt { display: flex; flex-wrap: wrap; gap: 0.38em; }
+.fig-prompt span,
+.fig-reel span {
+  padding: 0.85em 0.58em;
+  border: 1.5px solid var(--mark);
+  border-radius: 0.35em;
 }
-
-.writing-chat-bubble-top {
-  fill: #d8d3cb;
+.fig-reel {
+  display: grid;
+  gap: 0.38em;
+  mask: linear-gradient(transparent 5%, #000 30%, #000 70%, transparent 95%);
 }
-
-.writing-chat-bubble-lower {
-  fill: #ffffff;
+.fig-reel span {
+  display: flex;
+  justify-content: space-between;
+  min-height: 2.9em;
+  padding-inline: 0.85em;
+  border-color: var(--faint);
+  color: var(--quiet);
 }
-
-.writing-file-link:hover .writing-chat-bubble,
-.writing-file-link:focus-visible .writing-chat-bubble {
-  fill: #f2f0eb;
-  opacity: 0.94;
-}
-
-.writing-file-icon img {
-  display: block;
-  width: min(78%, 9rem);
-  height: auto;
-  max-height: 7rem;
-  object-fit: contain;
-  transition: transform 180ms ease;
-}
-
-.writing-file-mark {
-  display: block;
-  width: min(86%, 10rem);
-  aspect-ratio: 158.6 / 40;
-  background: currentColor;
-  mask: url("/next_token.svg") center / contain no-repeat;
-  transition: transform 180ms ease;
-}
-
-.writing-essay-mark {
-  display: block;
-  width: min(72%, 8.5rem);
-  aspect-ratio: 115 / 94;
-  background: currentColor;
-  mask: url("/milk-carton-leaf.svg") center / contain no-repeat;
-  transition: transform 180ms ease;
-}
+.fig-reel b { font-weight: 400; }
+.fig-reel .fig-next { border-color: var(--mark); background: var(--mark); color: var(--ground); }
 
 .writing-file-link:hover,
 .writing-file-link:focus-visible {
@@ -2062,45 +2028,6 @@ a:focus-visible {
   outline: none;
 }
 
-.writing-file-link:hover .writing-file-icon,
-.writing-file-link:focus-visible .writing-file-icon {
-  color: rgba(242, 240, 235, 0.82);
-  background-color: rgba(242, 240, 235, 0.025);
-}
-
-.writing-file-link:hover .writing-file-icon svg,
-.writing-file-link:focus-visible .writing-file-icon svg,
-.writing-file-link:hover .writing-file-icon img,
-.writing-file-link:focus-visible .writing-file-icon img,
-.writing-file-link:hover .writing-file-mark,
-.writing-file-link:focus-visible .writing-file-mark,
-.writing-file-link:hover .writing-essay-mark,
-.writing-file-link:focus-visible .writing-essay-mark {
-  transform: scale(1.04);
-}
-
-.writing-file-link:hover::after,
-.writing-file-link:focus-visible::after {
-  opacity: 1;
-  transform: translateY(0);
-  animation: writing-prompt-cursor-finetuning 1250ms steps(2, end) infinite;
-}
-
-.writing-file-link[data-article-open="but-how-does-the-llm-predict-the-next-token"]:hover::after,
-.writing-file-link[data-article-open="but-how-does-the-llm-predict-the-next-token"]:focus-visible::after {
-  animation-name: writing-prompt-cursor-inference;
-}
-
-.writing-file-link-everything:hover::after,
-.writing-file-link-everything:focus-visible::after {
-  animation-name: writing-prompt-cursor-lacto;
-}
-
-.writing-file-link-comp-ml:hover::after,
-.writing-file-link-comp-ml:focus-visible::after {
-  animation-name: writing-prompt-cursor-comp-ml;
-}
-
 .writing-file-link:hover .writing-file-name,
 .writing-file-link:focus-visible .writing-file-name {
   color: #ffffff;
@@ -2108,11 +2035,11 @@ a:focus-visible {
 
 .writing-file-kicker {
   grid-column: 1 / -1;
-  margin-top: -0.42rem;
+  margin-top: -0.2rem;
   margin-bottom: 0.18rem;
-  color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  color: #a39d93;
+  font-family: var(--font-prose);
+  font-size: 0.98rem;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.3;
@@ -2124,7 +2051,7 @@ a:focus-visible {
   align-content: start;
   gap: 0.58rem;
   min-width: 0;
-  padding: 1.25rem 2.25rem 2.35rem;
+  padding: 1.2rem 2.25rem 2.35rem;
 }
 
 .writing-file-name {
@@ -2132,21 +2059,23 @@ a:focus-visible {
   align-items: baseline;
   gap: 0.52rem;
   min-width: 0;
-  color: #ede8df;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
+  color: #ffffff;
+  font-family: var(--font-prose);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.18;
   transition: color 160ms ease;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
 }
 
 .writing-file-description {
   max-width: 42rem;
   min-width: 0;
-  color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.62;
+  color: #c4beb4;
+  font-family: var(--font-prose);
+  font-size: 1.06rem;
+  line-height: 1.45;
 }
 
 .writing-file-tags {
@@ -2167,7 +2096,7 @@ a:focus-visible {
   background: transparent;
   border: 0;
   border-radius: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.1;
@@ -2179,7 +2108,7 @@ a:focus-visible {
   display: flex;
   justify-content: end;
   color: #7f7a73;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.2;
@@ -2237,62 +2166,12 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.writing-file-link-paper .writing-file-icon,
-.writing-file-link-paper:hover .writing-file-icon,
-.writing-file-link-paper:focus-visible .writing-file-icon {
-  overflow: hidden;
-  background: var(--paper-shade);
-  border-color: rgba(31, 28, 24, 0.12);
-}
-
-.writing-file-link-paper .writing-paper-sheet {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  width: 84%;
-  max-width: 21rem;
-  aspect-ratio: 2 / 1;
-  padding: 0;
-  color: #2a2723;
-  background: #f8f4ec;
-  box-shadow:
-    0 0 0 1px rgba(31, 28, 24, 0.08),
-    0 0.55rem 1.1rem -0.3rem rgba(31, 28, 24, 0.4);
-  font-family: var(--font-prose);
-  text-align: center;
-  transform: rotate(-1.8deg);
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.writing-paper-kind,
-.writing-paper-author {
-  display: block;
-  font-size: 3.1cqi;
-  font-weight: 300;
-  line-height: 1.2;
-}
-
-.writing-paper-title {
-  display: block;
-  margin: 3.4cqi 0 4.6cqi;
-  font-size: 4.6cqi;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
-  white-space: nowrap;
-}
-
-.writing-file-link-paper:hover .writing-paper-sheet,
-.writing-file-link-paper:focus-visible .writing-paper-sheet {
-  box-shadow:
-    0 0 0 1px rgba(31, 28, 24, 0.08),
-    0 0.9rem 1.5rem -0.35rem rgba(31, 28, 24, 0.45);
-  transform: rotate(0deg) translateY(-0.18rem) scale(1.03);
+.writing-file-link-paper .writing-file-icon {
+  --mark: #1f1c18;
+  --ground: var(--paper);
+  --quiet: #5a5348;
+  --faint: #9a9183;
+  --rule: rgba(31, 28, 24, 0.14);
 }
 
 .writing-file-link-paper:hover,
@@ -2315,13 +2194,6 @@ a:focus-visible {
 .writing-file-link-paper:hover .writing-file-name,
 .writing-file-link-paper:focus-visible .writing-file-name {
   color: var(--paper-ink);
-  font-family: var(--font-prose);
-  /* A touch above the mono titles' 1rem: Spectral's smaller x-height makes
-     equal sizes read smaller than Cascadia Mono. */
-  font-size: 18.6px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  line-height: 1.2;
 }
 
 .writing-file-link-paper .writing-file-kicker {
@@ -2331,11 +2203,6 @@ a:focus-visible {
 
 .writing-file-link-paper .writing-file-description {
   color: #3e3a34;
-}
-
-/* Paper cards carry a download button instead of the terminal prompt. */
-.writing-file-link-paper::after {
-  display: none;
 }
 
 .writing-file-link-paper .writing-file-copy {
@@ -2360,7 +2227,7 @@ a:focus-visible {
   padding-right: 3.9rem;
   color: #3e3a34;
   font-family: var(--font-prose);
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.3;
   /* When it wraps, split evenly instead of orphaning the last word. */
   text-wrap: balance;
@@ -2373,6 +2240,10 @@ a:focus-visible {
   margin-bottom: 0.4rem;
   border-top: 1px solid currentColor;
   content: "";
+}
+
+.writing-title-term {
+  white-space: nowrap;
 }
 
 .writing-file-copy-footnoted .writing-file-name sup,
@@ -2403,9 +2274,9 @@ a:focus-visible {
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(31, 28, 24, 0.32);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-family: var(--font-prose);
+  font-size: 0.88rem;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -2443,35 +2314,6 @@ a:focus-visible {
   transform: translateY(0.08rem);
 }
 
-/* Self-dissuasion title page, after the PDF: the title between a heavy top
-   rule and a hairline, then the author in bold over the affiliation. */
-.writing-paper-sheet-dissuasion .writing-paper-title {
-  margin: 0 0 3.4cqi;
-  padding: 2.6cqi 1.6cqi;
-  border-top: 0.8cqi solid currentColor;
-  border-bottom: 0.25cqi solid currentColor;
-  font-size: 3.3cqi;
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1.22;
-}
-
-.writing-paper-sheet-dissuasion .writing-paper-title sup {
-  font-size: 0.62em;
-  line-height: 0;
-}
-
-.writing-paper-byline {
-  display: block;
-  font-size: 2.3cqi;
-  font-weight: 300;
-  line-height: 1.3;
-}
-
-.writing-paper-byline b {
-  font-weight: 800;
-}
-
 /* Under review: not a link yet, so the card stays still on hover. */
 .writing-file-link-paper.writing-file-link-review:hover {
   background:
@@ -2479,13 +2321,6 @@ a:focus-visible {
     var(--paper);
   border-color: var(--paper);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.writing-file-link-paper.writing-file-link-review:hover .writing-paper-sheet {
-  box-shadow:
-    0 0 0 1px rgba(31, 28, 24, 0.08),
-    0 0.55rem 1.1rem -0.3rem rgba(31, 28, 24, 0.4);
-  transform: rotate(-1.8deg);
 }
 
 /* Sits where the PDF button goes; dashed, since it can't be pressed yet. */
@@ -2500,7 +2335,7 @@ a:focus-visible {
   color: #4a443b;
   border: 1px dashed rgba(31, 28, 24, 0.4);
   border-radius: 999px;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 0.74rem;
   font-weight: 700;
   line-height: 1;
@@ -2520,64 +2355,6 @@ a:focus-visible {
     right: 1rem;
     bottom: 0.78rem;
   }
-
-  .writing-file-link-paper .writing-paper-sheet {
-    width: min(68%, 13.5rem);
-  }
-
-  .writing-file-link-paper .writing-file-name,
-  .writing-file-link-paper:hover .writing-file-name,
-  .writing-file-link-paper:focus-visible .writing-file-name {
-    font-size: 1rem;
-  }
-}
-
-@keyframes writing-prompt-cursor-finetuning {
-  0%,
-  45% {
-    content: "$ open finetuning.md _";
-  }
-
-  46%,
-  100% {
-    content: "$ open finetuning.md";
-  }
-}
-
-@keyframes writing-prompt-cursor-inference {
-  0%,
-  45% {
-    content: "$ open inference.md _";
-  }
-
-  46%,
-  100% {
-    content: "$ open inference.md";
-  }
-}
-
-@keyframes writing-prompt-cursor-lacto {
-  0%,
-  45% {
-    content: "$ open lacto-vegetarianism.md _";
-  }
-
-  46%,
-  100% {
-    content: "$ open lacto-vegetarianism.md";
-  }
-}
-
-@keyframes writing-prompt-cursor-comp-ml {
-  0%,
-  45% {
-    content: "$ open competitive-ml.md _";
-  }
-
-  46%,
-  100% {
-    content: "$ open competitive-ml.md";
-  }
 }
 
 /* Same width as the writing list above it. */
@@ -2587,9 +2364,9 @@ a:focus-visible {
   width: min(calc(100vw - 4rem), 56rem);
   margin: 0 auto;
   padding: 1.35rem 0 2.2rem;
-  color: #7f7a73;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  color: #a39d93;
+  font-family: var(--font-prose);
+  font-size: 1rem;
   line-height: 1.4;
   text-align: left;
   border-top: 1px solid rgba(242, 240, 235, 0.08);
@@ -2599,45 +2376,60 @@ a:focus-visible {
   margin: 0;
 }
 
-/* Phones: the artwork sits above the text, and there is no hover prompt. */
+/* Phones: the artwork sits above the text on one surface, so each card reads
+   as a unit. Captions go, and only the top card keeps its summary. */
 @media (max-width: 640px) {
-  .writing-file-link {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 8rem auto;
-    min-height: 0;
+  .writing-file-list li + li {
+    margin-top: 1.4rem;
   }
 
-  .writing-file-link::after {
+  .fig-caption,
+  .writing-file-copy:not(.writing-file-copy-footnoted) .writing-file-description {
     display: none;
   }
 
-  .writing-file-icon {
-    min-height: 8rem;
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 240, 235, 0.08);
+  /* Without a summary, the PDF button shares the date's line. */
+  .writing-file-link-thesis .writing-file-copy {
+    padding-bottom: 1.15rem;
   }
 
-  .writing-file-icon svg {
-    width: 5rem;
-    height: 5rem;
+  .writing-file-link-thesis .writing-file-kicker {
+    padding-right: 5rem;
+  }
+
+  .writing-file-link-thesis + .writing-paper-download {
+    bottom: 1.15rem;
+  }
+
+  .writing-file-link {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .writing-file-icon {
+    min-height: 0;
+    padding-bottom: 0.8rem;
+    background: linear-gradient(90deg, transparent 6%, var(--rule) 36%, var(--rule) 64%, transparent 94%)
+      bottom / 100% 1px no-repeat;
   }
 
   .writing-file-copy {
     grid-column: 1;
-    padding: 1.15rem 1rem;
+    padding: 1.15rem 1rem 1.15rem;
   }
 
   .writing-file-name {
-    font-size: 0.92rem;
+    font-size: 1.35rem;
   }
 
   .writing-file-kicker {
-    font-size: 0.74rem;
+    font-size: 0.94rem;
   }
 
   .writing-file-description {
-    font-size: 0.82rem;
-    line-height: 1.58;
+    font-size: 1.03rem;
+    line-height: 1.45;
   }
 }
 
@@ -2659,8 +2451,8 @@ a:focus-visible {
 .article-end p {
   margin: 0 0 0.4rem;
   color: #918c84;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-prose);
+  font-size: 0.90rem;
 }
 
 .article-end a {
@@ -2682,7 +2474,16 @@ a:focus-visible {
   margin-left: 1.1rem;
 }
 
-@media (max-width: 760px) {
+/* Small touch screens get a thin scrollbar in place of the browser's own. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .article-overlay {
+    scrollbar-width: none;
+  }
+
+  .article-overlay::-webkit-scrollbar {
+    display: none;
+  }
+
   .article-overlay::before,
   .article-overlay::after {
     content: "";
@@ -2706,7 +2507,9 @@ a:focus-visible {
     height: var(--article-mobile-scrollbar-thumb-height);
     background: rgba(240, 235, 228, 0.52);
   }
+}
 
+@media (max-width: 760px) {
   .article-shell {
     display: block;
     width: min(calc(100vw - 4.5rem), 48rem);
@@ -2732,7 +2535,7 @@ a:focus-visible {
   .article-tokenized-section {
     gap: 0.26rem;
     padding-top: 2.45rem;
-    font-size: 0.78rem;
+    font-size: 0.90rem;
   }
 
   .article-attention-row {
@@ -2742,7 +2545,7 @@ a:focus-visible {
 
   .article-attention-label,
   .article-attention-label-stack {
-    font-size: 0.64rem;
+    font-size: 0.74rem;
   }
 
   .article-attention-value {
@@ -2750,7 +2553,7 @@ a:focus-visible {
   }
 
   .article-vector-label .article-token {
-    font-size: 28px;
+    font-size: 30.8px;
     line-height: 1.15;
     padding: 2px 8px;
   }
@@ -2761,14 +2564,8 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 
-  .writing-file-link::after,
   .article-scroll-morph-panel {
     transition: none;
-  }
-
-  .writing-file-link:hover::after,
-  .writing-file-link:focus-visible::after {
-    animation: none;
   }
 
 }
@@ -2776,7 +2573,7 @@ a:focus-visible {
 .unalignment-prose h3 {
   margin-top: 2.3rem;
   color: #f0ebe4;
-  font-family: var(--font-mono);
+  font-family: var(--font-prose);
   font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.5;
@@ -2861,6 +2658,7 @@ a:focus-visible {
 
 .comp-ml-table-scroll th,
 .comp-ml-table-scroll td {
+  font-variant-numeric: tabular-nums;
   padding: 0.45rem 0.6rem;
   font-weight: 400;
   white-space: nowrap;
@@ -2878,8 +2676,8 @@ a:focus-visible {
   vertical-align: bottom;
   line-height: 1.35;
   color: #c8c0b4;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-prose);
+  font-size: 0.86rem;
   border-bottom: 1px solid rgba(242, 240, 235, 0.08);
   text-align: center;
 }
@@ -2892,15 +2690,15 @@ a:focus-visible {
 .comp-ml-table-scroll thead th span {
   display: block;
   color: #88837e;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
 }
 
 .comp-ml-table-scroll tbody th { color: #f0ebe4; }
 
 .comp-ml-table-scroll td {
   color: #f0ebe4;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-prose);
+  font-size: 0.92rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
   background: rgba(var(--accent-rgb), calc(0.04 + var(--v, 0) * 0.0056));
@@ -2969,26 +2767,12 @@ a:focus-visible {
   .comp-ml-table-scroll td {
     padding-block: 0.55rem;
     border-width: 0;
-    font-size: 0.82rem;
+    font-size: 0.94rem;
   }
 
   .article-prose .comp-ml-table-scroll + :is(h3, p) {
     margin-top: 2.75rem;
   }
-}
-
-.writing-file-link[data-article-open="unaligning-qwen3-8-27b-with-reinforcement-learning"]::after {
-  content: "$ open unalignment.md _";
-}
-
-.writing-file-link[data-article-open="unaligning-qwen3-8-27b-with-reinforcement-learning"]:hover::after,
-.writing-file-link[data-article-open="unaligning-qwen3-8-27b-with-reinforcement-learning"]:focus-visible::after {
-  animation-name: writing-prompt-cursor-unalignment;
-}
-
-@keyframes writing-prompt-cursor-unalignment {
-  0%, 45% { content: "$ open unalignment.md _"; }
-  46%, 100% { content: "$ open unalignment.md"; }
 }
 
 .article-citation {
@@ -3072,11 +2856,13 @@ a:focus-visible {
 
 /* Shared essay title typography. */
 .article-title {
-  color: #f0ebe4;
+  color: #ffffff;
   font-family: var(--font-prose);
   font-size: clamp(2rem, 3.5vw, 2.5rem);
-  font-weight: 500;
+  font-weight: 300;
   line-height: 1.12;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 /* Shared essay section and subsection typography. */
