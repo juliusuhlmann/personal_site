@@ -32,8 +32,8 @@ const desktopValleys = [
 ];
 const phoneValleys = [
   [0.7, 0.16, 0.2, 1],
-  [0.25, 0.84, 0.17, 0.55],
-  [0.85, 0.8, 0.16, 0.3],
+  [0.1, 0.84, 0.13, 0.6],
+  [0.96, 0.8, 0.12, 0.42],
 ];
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
