@@ -191,17 +191,8 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   background-color: #000000;
-  background-image:
-    radial-gradient(
-      circle at 0 7rem,
-      rgba(var(--accent-rgb), 0.136) 0,
-      rgba(var(--accent-rgb), 0.064) 10rem,
-      rgba(var(--accent-rgb), 0.02) 18rem,
-      transparent 31rem
-    ),
-    var(--background-dot-accent),
-    var(--background-dot);
-  background-size: auto, var(--background-dot-accent-size), 20px 20px;
+  background-image: var(--background-dot-accent), var(--background-dot);
+  background-size: var(--background-dot-accent-size), 20px 20px;
   pointer-events: none;
 }
 
@@ -636,11 +627,19 @@ a:focus-visible {
   overflow-x: hidden;
   overflow-y: auto;
   background-color: #000000;
+  /* The dots stay in the margins: a black band covers them behind the text,
+     where they would read as stray punctuation. */
   background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 31rem),
+      #000000 calc(50% - 25rem),
+      #000000 calc(50% + 25rem),
+      transparent calc(50% + 31rem)
+    ),
     var(--background-dot-accent),
-    var(--background-dot),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.95) 100%);
-  background-size: var(--background-dot-accent-size), 20px 20px, auto;
+    var(--background-dot);
+  background-size: auto, var(--background-dot-accent-size), 20px 20px;
   background-attachment: fixed;
   color: #e6e3dc;
   scrollbar-color: #4b4742 #080808;
@@ -704,7 +703,8 @@ a:focus-visible {
   top: 0;
   z-index: 2;
   padding: 0.5rem 0 1.2rem;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.97), rgba(0, 0, 0, 0));
+  /* Solid behind the link, so scrolled text never shows through it. */
+  background: linear-gradient(180deg, #000000 calc(100% - 0.9rem), transparent);
 }
 
 .article-backlink {
@@ -1874,7 +1874,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.85rem;
   margin: 2.8rem 0 1rem;
-  color: #a8b8a0;
+  color: #b5b0a8;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
@@ -1886,7 +1886,7 @@ a:focus-visible {
 .writing-category-title::after {
   height: 1px;
   flex: 1;
-  background: rgba(168, 184, 160, 0.3);
+  background: rgba(var(--paper-rgb), 0.22);
   content: "";
 }
 
@@ -1908,7 +1908,7 @@ a:focus-visible {
   text-decoration: none;
   background:
     linear-gradient(180deg, rgba(242, 240, 235, 0.018), rgba(242, 240, 235, 0)),
-    rgba(10, 11, 10, 0.64);
+    #070707;
   border: 1px solid rgba(242, 240, 235, 0.075);
   border-radius: 0.48rem;
   box-shadow:
@@ -2053,7 +2053,7 @@ a:focus-visible {
 .writing-file-link:focus-visible {
   background:
     linear-gradient(180deg, rgba(242, 240, 235, 0.055), rgba(242, 240, 235, 0.018)),
-    rgba(10, 11, 10, 0.64);
+    #070707;
   border-color: rgba(242, 240, 235, 0.28);
   box-shadow:
     inset 0 1px 0 rgba(242, 240, 235, 0.09),
@@ -2506,7 +2506,7 @@ a:focus-visible {
   line-height: 1;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .writing-file-link-paper {
     --paper-fold: 1.4rem;
   }
@@ -2580,10 +2580,11 @@ a:focus-visible {
   }
 }
 
+/* Same width as the writing list above it. */
 .site-footer {
   position: relative;
   z-index: 1;
-  width: min(calc(100vw - 4rem), 63.76rem);
+  width: min(calc(100vw - 4rem), 56rem);
   margin: 0 auto;
   padding: 1.35rem 0 2.2rem;
   color: #7f7a73;
@@ -2598,29 +2599,19 @@ a:focus-visible {
   margin: 0;
 }
 
-@media (max-width: 760px) {
-}
-
-@media (max-width: 480px) {
-  .site-footer {
-    width: calc(100% - 2rem);
-    padding: 1.1rem 0 1.65rem;
-    font-size: 0.72rem;
-  }
-
+/* Phones: the artwork sits above the text, and there is no hover prompt. */
+@media (max-width: 640px) {
   .writing-file-link {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 8rem auto;
     min-height: 0;
-    padding: 0;
-    border-radius: 0.44rem;
+  }
+
+  .writing-file-link::after {
+    display: none;
   }
 
   .writing-file-icon {
-    grid-column: 1;
-    grid-row: auto;
-    width: 100%;
-    height: auto;
     min-height: 8rem;
     border-right: 0;
     border-bottom: 1px solid rgba(242, 240, 235, 0.08);
@@ -2631,257 +2622,64 @@ a:focus-visible {
     height: 5rem;
   }
 
-  .writing-file-link::after {
-    right: auto;
-    bottom: 1.05rem;
-    left: 1rem;
-    max-width: calc(100% - 2rem);
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-
   .writing-file-copy {
     grid-column: 1;
-    min-height: 0;
-    gap: 0.58rem;
-    padding: 1.15rem 1rem 3rem;
-  }
-
-  .writing-file-kicker,
-  .writing-file-name,
-  .writing-file-description,
-  .writing-file-tags,
-  .writing-file-meta {
-    grid-column: 1;
-    min-width: 0;
-  }
-
-  .writing-file-kicker {
-    font-size: 0.74rem;
-    line-height: 1.3;
+    padding: 1.15rem 1rem;
   }
 
   .writing-file-name {
     font-size: 0.92rem;
-    line-height: 1.25;
+  }
+
+  .writing-file-kicker {
+    font-size: 0.74rem;
   }
 
   .writing-file-description {
-    color: #918c84;
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  .writing-file-tags {
-    gap: 0.42rem;
-  }
-
-  .writing-file-tags span {
-    min-height: 1.52rem;
-    padding: 0;
-    font-size: 0.64rem;
-  }
-
-  .writing-file-meta {
-    align-self: start;
-    justify-content: start;
-    font-size: 0.72rem;
-    line-height: 1.25;
-    text-align: left;
-    white-space: normal;
+    font-size: 0.82rem;
+    line-height: 1.58;
   }
 }
 
-/* Phone cards fold their description away behind a chevron button. */
-.writing-file-list > li {
+/* The way on from an article: the next essay, then how to reach me. */
+.article-end {
   position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  width: min(calc(100vw - 3rem), 45rem);
+  margin: 0 auto;
+  padding: 1.6rem 0 4.5rem;
+  border-top: 1px solid rgba(240, 235, 228, 0.24);
 }
 
-.writing-file-toggle {
-  display: none;
+.article-end p {
+  margin: 0 0 0.4rem;
+  color: #918c84;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
-@media (max-width: 640px) {
-  .has-writing-toggle:not(.is-expanded) .writing-file-description {
-    display: none;
-  }
-
-  .has-writing-toggle.is-expanded .writing-file-description {
-    animation: writing-description-reveal 200ms ease both;
-  }
-
-  /* No room kept for the hover prompt (phones don't hover): the chevron
-     sits beside the last line instead, with the right edge kept clear. */
-  .has-writing-toggle .writing-file-link::after {
-    display: none;
-  }
-
-  .has-writing-toggle .writing-file-copy {
-    padding-bottom: 1.15rem;
-  }
-
-  .has-writing-toggle .writing-file-kicker,
-  .has-writing-toggle .writing-file-description {
-    padding-right: 2.5rem;
-  }
-
-  /* Folded, the footnote is the last line and clears the chevron; opened,
-     the pill and chevron get their own row below it. */
-  .has-writing-toggle .writing-paper-footnote {
-    padding-right: 0;
-  }
-
-  .has-writing-toggle:not(.is-expanded) .writing-paper-footnote {
-    padding-right: 2.5rem;
-  }
-
-  /* Paper cards only show their status or PDF pill once opened. */
-  .has-writing-toggle:not(.is-expanded) > .writing-paper-status,
-  .has-writing-toggle:not(.is-expanded) > .writing-paper-download {
-    display: none;
-  }
-
-  .writing-paper-item.is-expanded .writing-file-copy {
-    padding-bottom: 3.3rem;
-  }
-
-  .writing-file-toggle {
-    position: absolute;
-    /* A generous, invisible tap area in the card's corner; the chevron
-       and its pressed circle stay small in the middle of it. */
-    right: 0;
-    bottom: 0;
-    z-index: 3;
-    display: inline-grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    padding: 0;
-    color: #918c84;
-    background: transparent;
-    border: 0;
-    border-radius: 0 0 0.44rem 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      color 160ms ease,
-      background-color 160ms ease;
-  }
-
-  .writing-file-toggle::before {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 2.5rem;
-    height: 2.5rem;
-    background: transparent;
-    border-radius: 999px;
-    content: "";
-    transform: translate(-50%, -50%);
-    transition: background-color 160ms ease;
-  }
-
-  .writing-file-toggle svg {
-    position: relative;
-    width: 1.15rem;
-    height: 1.15rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: transform 200ms ease;
-  }
-
-  .is-expanded > .writing-file-toggle svg {
-    transform: rotate(180deg);
-  }
-
-  .writing-file-toggle:active,
-  .writing-file-toggle:focus-visible {
-    color: #ede8df;
-    outline: none;
-  }
-
-  .writing-file-toggle:active::before,
-  .writing-file-toggle:focus-visible::before {
-    background: rgba(242, 240, 235, 0.08);
-  }
-
-  /* Paper cards: ink-colored chevron, with the pill shifted left of it. */
-  .writing-paper-item > .writing-file-toggle {
-    color: #4a443b;
-  }
-
-  .writing-paper-item > .writing-file-toggle:active,
-  .writing-paper-item > .writing-file-toggle:focus-visible {
-    color: #1f1c18;
-  }
-
-  .writing-paper-item > .writing-file-toggle:active::before,
-  .writing-paper-item > .writing-file-toggle:focus-visible::before {
-    background: rgba(31, 28, 24, 0.08);
-  }
-
-  .has-writing-toggle > .writing-paper-status,
-  .has-writing-toggle > .writing-paper-download {
-    right: 3.5rem;
-  }
+.article-end a {
+  color: #f0ebe4;
+  font-family: var(--font-prose);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration-color: rgba(240, 235, 228, 0.3);
 }
 
-@keyframes writing-description-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-0.25rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.article-end a:hover,
+.article-end a:focus-visible {
+  color: #ffffff;
+  text-decoration-color: currentColor;
 }
 
-@media (min-width: 481px) and (max-width: 640px) {
-  .writing-file-link {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 9rem auto;
-    padding: 0;
-  }
-
-  .writing-file-icon {
-    grid-column: 1;
-    grid-row: auto;
-    width: 100%;
-    height: auto;
-    min-height: 9rem;
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 240, 235, 0.08);
-  }
-
-  .writing-file-icon svg {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
-
-  .writing-file-link::after {
-    right: auto;
-    bottom: 1.15rem;
-    left: 1.25rem;
-  }
-
-  .writing-file-copy {
-    grid-column: 1;
-    min-height: 0;
-    padding: 1.3rem 1.25rem 3.2rem;
-  }
-
-  .writing-file-meta {
-    grid-column: 1;
-    justify-content: start;
-    margin-top: 0;
-    text-align: left;
-    white-space: normal;
-  }
+.article-end-contact a + a {
+  margin-left: 1.1rem;
 }
 
 @media (max-width: 760px) {
@@ -2913,6 +2711,10 @@ a:focus-visible {
     display: block;
     width: min(calc(100vw - 4.5rem), 48rem);
     padding: 1.1rem 0 3rem;
+  }
+
+  .article-end {
+    width: min(calc(100vw - 4.5rem), 48rem);
   }
 
   .article-scroll-morph-stage {

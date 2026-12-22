@@ -30,6 +30,19 @@ const backgroundAccentDotRatio = 1 / 175;
 const initializeBackgroundAccentDots = () => {
   const tileSize = backgroundDotSpacing * backgroundAccentTileCells;
   const circles = [];
+  // Bright dots read as stray punctuation, so keep them off the hero's text.
+  const textBoxes = Array.from(
+    document.querySelectorAll(".intro h1, .intro-tagline, .nav-links"),
+    (element) => element.getBoundingClientRect(),
+  );
+  const isBehindText = (x, y) =>
+    textBoxes.some(
+      (box) =>
+        x > box.left - 10 &&
+        x < box.right + 10 &&
+        y > box.top + window.scrollY - 10 &&
+        y < box.bottom + window.scrollY + 10,
+    );
 
   for (let row = 0; row < backgroundAccentTileCells; row += 1) {
     for (let column = 0; column < backgroundAccentTileCells; column += 1) {
@@ -39,6 +52,11 @@ const initializeBackgroundAccentDots = () => {
 
       const x = column * backgroundDotSpacing + backgroundDotSpacing / 2;
       const y = row * backgroundDotSpacing + backgroundDotSpacing / 2;
+
+      if (isBehindText(x, y)) {
+        continue;
+      }
+
       circles.push(`<circle cx="${x}" cy="${y}" r="1"/>`);
     }
   }
@@ -476,6 +494,14 @@ articleWindows.forEach((articleWindow) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       showArticle(articleWindow);
+
+      // "Read next" starts at the top, even if that essay was open before.
+      if (link.closest(".article-end")) {
+        articleWindow.overlay?.scrollTo({ top: 0, behavior: "instant" });
+        articleWindow.overlay
+          ?.querySelector(".article-backlink")
+          ?.focus({ preventScroll: true });
+      }
     });
   });
 });
@@ -533,55 +559,6 @@ if (initialArticle) {
   showArticle(initialArticle, { updateHash: false });
 }
 
-// On phones the cards hide their description behind a chevron. The button
-// sits beside the card link (a button can't live inside an <a>), and CSS
-// only shows it, and only collapses the text, at phone widths.
-const initializeWritingDescriptionToggles = () => {
-  const chevron =
-    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.25 8 10.25l4-4" /></svg>';
-
-  document
-    .querySelectorAll(".writing-file-list > li")
-    .forEach((item, index) => {
-      const description = item.querySelector(".writing-file-description");
-
-      if (!description) {
-        return;
-      }
-
-      description.id ||= `writing-file-description-${index + 1}`;
-
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "writing-file-toggle";
-      toggle.setAttribute("aria-controls", description.id);
-      toggle.innerHTML = chevron;
-
-      const setExpanded = (expanded) => {
-        item.classList.toggle("is-expanded", expanded);
-        toggle.setAttribute("aria-expanded", String(expanded));
-        toggle.setAttribute("aria-label", expanded ? "Hide summary" : "Show summary");
-      };
-
-      // The top card starts open; the rest start folded.
-      setExpanded(index === 0);
-
-      toggle.addEventListener("click", () => {
-        setExpanded(!item.classList.contains("is-expanded"));
-
-        const background = document.querySelector("#site-background");
-        if (background) {
-          background.style.height = "";
-        }
-        updateBackgroundHeight();
-      });
-
-      item.classList.add("has-writing-toggle");
-      item.append(toggle);
-    });
-};
-
-initializeWritingDescriptionToggles();
 initializeBackgroundAccentDots();
 initializeBackgroundDotTrail();
 initializeArticleScrollMorphs();
