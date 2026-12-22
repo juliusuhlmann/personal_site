@@ -1822,7 +1822,7 @@ a:focus-visible {
 }
 
 .writing-file-list li + li {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .writing-category-title {
@@ -1850,6 +1850,8 @@ a:focus-visible {
 }
 
 .writing-file-link {
+  --card-outline: rgba(242, 240, 235, 0.1);
+
   position: relative;
   isolation: isolate;
   display: grid;
@@ -1864,7 +1866,7 @@ a:focus-visible {
   background:
     linear-gradient(180deg, rgba(242, 240, 235, 0.018), rgba(242, 240, 235, 0)),
     #070707;
-  border: 1px solid rgba(242, 240, 235, 0.1);
+  border: 1px solid var(--card-outline);
   border-radius: 0.48rem;
   box-shadow:
     inset 0 1px 0 rgba(242, 240, 235, 0.045);
@@ -2380,7 +2382,11 @@ a:focus-visible {
    as a unit. Captions go, and only the top card keeps its summary. */
 @media (max-width: 640px) {
   .writing-file-list li + li {
-    margin-top: 1.65rem;
+    margin-top: 1.4rem;
+  }
+
+  .writing-file-link {
+    --card-outline: rgba(242, 240, 235, 0.14);
   }
 
   .fig-caption,
