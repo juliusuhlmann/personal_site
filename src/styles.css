@@ -1822,7 +1822,7 @@ a:focus-visible {
 }
 
 .writing-file-list li + li {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
 
 .writing-category-title {
@@ -2380,7 +2380,7 @@ a:focus-visible {
    as a unit. Captions go, and only the top card keeps its summary. */
 @media (max-width: 640px) {
   .writing-file-list li + li {
-    margin-top: 1.4rem;
+    margin-top: 1.65rem;
   }
 
   .fig-caption,
