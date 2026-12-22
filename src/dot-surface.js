@@ -27,13 +27,13 @@ const desktopValleys = [
   [0.76, 0.56, 0.2, 1],
   [0.6, 0.14, 0.12, 0.55],
   [0.93, 0.2, 0.12, 0.6],
-  [0.52, 0.88, 0.13, 0.36],
+  [0.52, 0.88, 0.14, 0.44],
   [0.12, 0.92, 0.12, 0.45],
 ];
 const phoneValleys = [
   [0.7, 0.16, 0.2, 1],
   [0.25, 0.84, 0.17, 0.55],
-  [0.85, 0.8, 0.14, 0.2],
+  [0.85, 0.8, 0.16, 0.3],
 ];
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
@@ -183,10 +183,9 @@ const initializeHeroSurface = (background, hero, reduceMotion) => {
     const height = hero.offsetHeight;
 
     const origin = canvas.getBoundingClientRect();
-    // Text keeps a wide clearing, the chevron a small one.
+    // Text keeps a clearing; the chevron sits on the pattern.
     const clearings = [
       ...measureClearings(".intro h1 > span, .intro-tagline, .nav-links", 8, 70, origin),
-      ...measureClearings(".home-scroll-cue", 0, 80, origin),
       ...measureClearings(".writing-category-title", 10, 46, origin),
     ];
     const scale = Math.max(width, height * 1.2) * 0.62;
@@ -204,7 +203,7 @@ const initializeHeroSurface = (background, hero, reduceMotion) => {
         strength,
       })),
       // Settles into the plain grid beside the first card.
-      liftAt: (x, y) => clearanceAt(clearings, x, y) * smoothstep(20 - heroTail, 300, height - y),
+      liftAt: (x, y) => clearanceAt(clearings, x, y) * smoothstep(20 - heroTail, 240, height - y),
     });
     draw();
   };
