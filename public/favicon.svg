@@ -8,21 +8,21 @@
     }
   </style>
   <g>
-    <circle cx="8" cy="8" r="5.25" opacity="0.66" />
-    <circle cx="24" cy="8" r="6.06" opacity="0.76" />
-    <circle cx="40" cy="8" r="5.25" opacity="0.66" />
-    <circle cx="56" cy="8" r="3.65" opacity="0.46" />
-    <circle cx="8" cy="24" r="6.06" opacity="0.76" />
+    <circle cx="8" cy="8" r="6.07" opacity="0.76" />
+    <circle cx="24" cy="8" r="6.62" opacity="0.83" />
+    <circle cx="40" cy="8" r="5.11" opacity="0.64" />
+    <circle cx="56" cy="8" r="3.64" opacity="0.46" />
+    <circle cx="8" cy="24" r="6.62" opacity="0.83" />
     <circle cx="24" cy="24" r="8" opacity="1" />
-    <circle cx="40" cy="24" r="6.06" opacity="0.76" />
-    <circle cx="56" cy="24" r="4.11" opacity="0.52" />
-    <circle cx="8" cy="40" r="5.25" opacity="0.66" />
-    <circle cx="24" cy="40" r="6.06" opacity="0.76" />
-    <circle cx="40" cy="40" r="5.25" opacity="0.66" />
-    <circle cx="56" cy="40" r="3.65" opacity="0.46" />
-    <circle cx="8" cy="56" r="3.65" opacity="0.46" />
-    <circle cx="24" cy="56" r="4.11" opacity="0.52" />
-    <circle cx="40" cy="56" r="3.65" opacity="0.46" />
+    <circle cx="40" cy="24" r="5.37" opacity="0.67" />
+    <circle cx="56" cy="24" r="3.76" opacity="0.48" />
+    <circle cx="8" cy="40" r="5.11" opacity="0.64" />
+    <circle cx="24" cy="40" r="5.37" opacity="0.67" />
+    <circle cx="40" cy="40" r="4.49" opacity="0.57" />
+    <circle cx="56" cy="40" r="3.3" opacity="0.42" />
+    <circle cx="8" cy="56" r="3.64" opacity="0.46" />
+    <circle cx="24" cy="56" r="3.76" opacity="0.48" />
+    <circle cx="40" cy="56" r="3.3" opacity="0.42" />
     <circle cx="56" cy="56" r="2.5" opacity="0.32" />
   </g>
 </svg>
