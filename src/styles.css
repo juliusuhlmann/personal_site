@@ -2390,21 +2390,19 @@ a:focus-visible {
   }
 
   .fig-caption,
-  .writing-file-copy:not(.writing-file-copy-footnoted) .writing-file-description {
+  .writing-file-copy:not(.writing-file-copy-footnoted) .writing-file-description,
+  .writing-file-link-thesis .writing-file-description {
     display: none;
   }
 
-  /* Without a summary, the PDF button shares the date's line. */
-  .writing-file-link-thesis .writing-file-copy {
-    padding-bottom: 1.15rem;
+  /* Without a summary, the footnote is the third and last row. */
+  .writing-file-link-thesis .writing-file-copy-footnoted {
+    grid-template-rows: auto auto 1fr;
   }
 
-  .writing-file-link-thesis .writing-file-kicker {
-    padding-right: 5rem;
-  }
-
-  .writing-file-link-thesis + .writing-paper-download {
-    bottom: 1.15rem;
+  .writing-paper-footnote {
+    padding-right: 4.8rem;
+    font-size: 0.94rem;
   }
 
   .writing-file-link {
